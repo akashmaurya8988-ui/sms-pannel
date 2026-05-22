@@ -1,0 +1,49 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Student Notes{% endblock %}
+
+{% block content %}
+<div class="card p-4">
+    <h2 class="mb-4">Notes</h2>
+
+    <form method="GET" class="row g-2 mb-4">
+        <div class="col-md-4">
+            <select name="subject" class="form-select">
+                <option value="">All Subjects</option>
+                {% for s in subjects %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Subject</th>
+                <th>Download</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for note in notes %}
+            <tr>
+                <td>{{ note.title }}</td>
+                <td>{{ note.subject.name }}</td>
+                <td>
+                    <a href="{{ note.file.url }}" download class="btn btn-sm btn-primary">Download</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">No notes available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

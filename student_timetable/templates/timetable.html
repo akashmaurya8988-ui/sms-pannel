@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Timetable</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .page-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 18px 48px;
+        }
+
+        .topbar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            margin-bottom: 22px;
+        }
+
+        .topbar h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .summary-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .summary-value {
+            color: #0f172a;
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .day-section {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .day-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .slot-count {
+            color: #475569;
+            background: #e2e8f0;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .table {
+            margin: 0;
+        }
+
+        .table th {
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 14px 18px;
+            text-transform: uppercase;
+        }
+
+        .table td {
+            padding: 16px 18px;
+            vertical-align: middle;
+            color: #1e293b;
+        }
+
+        .period-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 42px;
+            height: 32px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+
+        .subject-name {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .teacher-name,
+        .time-range {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 46px 22px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-state h2 {
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .classroom-list {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .classroom-link {
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 9px 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .classroom-link:hover {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+        @media (max-width: 760px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 24px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .table {
+                min-width: 680px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page-shell">
+        {% if classroom %}
+            <section class="topbar">
+                <h1>{{ classroom.name }} Timetable</h1>
+                <p>Complete weekly schedule with period, subject, teacher, and timing details.</p>
+            </section>
+
+            <section class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Classroom</div>
+                    <div class="summary-value">{{ classroom.name }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Capacity</div>
+                    <div class="summary-value">{{ classroom.capacity }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Total Slots</div>
+                    <div class="summary-value">{{ timetable|length }}</div>
+                </div>
+            </section>
+
+            {% if timetable %}
+                {% for day, slots in organized_timetable.items %}
+                    {% if slots %}
+                        <section class="day-section">
+                            <div class="day-header">
+                                <h2>{{ day }}</h2>
+                                <span class="slot-count">{{ slots|length }} slots</span>
+                            </div>
+                            <div class="table-container">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Period</th>
+                                            <th>Subject</th>
+                                            <th>Teacher</th>
+                                            <th>Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for slot in slots %}
+                                            <tr>
+                                                <td><span class="period-pill">{{ slot.period }}</span></td>
+                                                <td class="subject-name">{{ slot.subject.name }}</td>
+                                                <td class="teacher-name">{{ slot.teacher.name }}</td>
+                                                <td class="time-range">{{ slot.start_time|time:"h:i A" }} - {{ slot.end_time|time:"h:i A" }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <section class="empty-state">
+                    <h2>No timetable entries yet</h2>
+                    <p>This classroom exists, but no timetable slots have been added for it.</p>
+                </section>
+            {% endif %}
+        {% else %}
+            <section class="empty-state">
+                <h2>Classroom not found</h2>
+                <p>No classroom exists with ID #{{ requested_class_id }}. Create a classroom first, or open an existing classroom timetable.</p>
+
+                {% if classrooms %}
+                    <div class="classroom-list">
+                        {% for room in classrooms %}
+                            <a class="classroom-link" href="{% url 'timetable' room.id %}">{{ room.name }}</a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

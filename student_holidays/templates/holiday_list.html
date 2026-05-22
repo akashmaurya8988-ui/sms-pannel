@@ -1,0 +1,161 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Holidays{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        margin: 0;
+        color: #1f2937;
+        font-weight: 700;
+    }
+
+    .page-subtitle {
+        margin: 6px 0 0;
+        color: #6b7280;
+    }
+
+    .holiday-summary {
+        min-width: 150px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 14px 18px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .holiday-summary span {
+        display: block;
+        color: #6b7280;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .holiday-summary strong {
+        display: block;
+        color: #0f172a;
+        font-size: 30px;
+        line-height: 1.1;
+    }
+
+    .holiday-panel {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        overflow: hidden;
+    }
+
+    .holiday-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .holiday-table thead th {
+        background: #f8fafc;
+        color: #475569;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 13px;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+    }
+
+    .holiday-date {
+        color: #0f172a;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .holiday-title {
+        color: #111827;
+        font-weight: 700;
+    }
+
+    .holiday-description {
+        color: #64748b;
+        max-width: 620px;
+    }
+
+    .empty-state {
+        padding: 44px 20px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            display: block;
+        }
+
+        .holiday-summary {
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        .holiday-description {
+            min-width: 220px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Holiday Calendar</h2>
+        <p class="page-subtitle">Review scheduled school holidays and important closure dates.</p>
+    </div>
+
+    <div class="holiday-summary">
+        <span>Total Holidays</span>
+        <strong>{{ holidays|length }}</strong>
+    </div>
+</div>
+
+<div class="holiday-panel">
+    <div class="table-responsive">
+        <table class="table table-hover holiday-table">
+            <thead>
+                <tr>
+                    <th scope="col">Holiday</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for holiday in holidays %}
+                    <tr>
+                        <td class="holiday-title">{{ holiday.title }}</td>
+                        <td class="holiday-date">{{ holiday.date|date:"M d, Y" }}</td>
+                        <td class="holiday-description">
+                            {% if holiday.description %}
+                                {{ holiday.description }}
+                            {% else %}
+                                No description added.
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">
+                            <div class="empty-state">
+                                No holidays have been added yet.
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

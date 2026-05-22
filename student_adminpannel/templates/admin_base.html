@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        .admin-sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #343a40;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .admin-sidebar a {
+            color: white;
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .admin-sidebar a:hover {
+            background: #495057;
+        }
+
+        .admin-content {
+            margin-left: 240px;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .card {
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .admin-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <aside class="admin-sidebar">
+        <h4>Admin Panel</h4>
+        <hr>
+
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="/admin/">Manage Data</a>
+        <a href="{% url 'assignment_list' %}">Assignments</a>
+        <a href="{% url 'notes_list' %}">Notes</a>
+        <a href="{% url 'notice_list' %}">Notices</a>
+        <a href="{% url 'attendence_list' %}">Attendance</a>
+        <a href="{% url 'holiday_list' %}">Holidays</a>
+        <a href="{% url 'timetable' 1 %}">Timetable</a>
+        <a href="{% url 'add_student' %}">Add Student</a>
+
+        <hr>
+        <a href="{% url 'logout' %}">Logout</a>
+    </aside>
+
+    <main class="admin-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
